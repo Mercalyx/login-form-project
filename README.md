@@ -1,16 +1,73 @@
-# React + Vite
+# Login Form Project
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React (Vite) login form with client-side validation, built with Reactstrap/Bootstrap, plus Cypress end-to-end tests.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- `Login.jsx` — email, password, and "I agree to terms" checkbox
+  - Email format validation (regex)
+  - Strong password validation (min 8 chars, upper + lower + digit + special char)
+  - Terms checkbox required
+  - Sign In button disabled until the whole form is valid
+  - Inline error messages via Reactstrap `FormFeedback`
+- `Success.jsx` — placeholder page shown after a valid submit
+- Cypress e2e tests covering:
+  - (a) successful submit → navigates to `/success`
+  - (b) invalid email → 1 error shown, button disabled
+  - (b) invalid email + invalid password → 2 errors shown
+  - (b) valid email/password but terms unchecked → button disabled
 
-## React Compiler
+## Getting started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the Oxlint configuration
+App runs at `http://localhost:5173`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Running the Cypress tests
+
+Cypress's binary needs to be downloaded once (this sandbox couldn't reach
+`download.cypress.io`, so run this locally):
+
+```bash
+npm install       # if not already run
+npx cypress install   # downloads the Cypress binary if needed
+```
+
+Then, with the dev server running in one terminal (`npm run dev`), open a second
+terminal and run:
+
+```bash
+npm run cypress:open   # interactive runner
+# or
+npm run cypress:run    # headless run
+```
+
+## Project structure
+
+```
+src/
+  components/
+    Login.jsx
+    Success.jsx
+  App.jsx
+  main.jsx
+cypress/
+  e2e/
+    login.cy.js
+  support/
+cypress.config.js
+index.js   # <- put your GitHub repo URL here before submitting
+```
+
+## Before submitting
+
+1. Push this project to a **public** GitHub repository.
+2. Update `index.js` at the project root with your repo's URL.
+3. Make sure your commit history includes (at least):
+   - project setup
+   - Login + Success pages
+   - form validations
+   - Cypress tests
